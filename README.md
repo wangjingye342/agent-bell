@@ -28,10 +28,10 @@ python tools/agent-bell/notify.py --demo
 | PCB 布线 | 焊好屏幕的样板 |
 | :---: | :---: |
 | ![嘉立创 EDA 中的双层板布线][pcb] | ![三块主板与 OLED 的接线][assembly] |
-| **外壳效果图** | **电池安装位置** |
-| ![带齿形旋钮的黄色外壳][case] | ![电池位于主 PCB 下方、后盖内侧][battery] |
+| **外壳效果图** | **装配三视图** |
+| ![带齿形旋钮的黄色外壳][case] | ![装配三视图，锂电池位于 PCB 和后盖之间][battery] |
 
-旋钮和屏幕朝上时，**电池装在 PCB 下方、后盖内侧**。[旧版三视图](外壳/三视图-USB口与定位孔.png) 仅供核对 USB 开口和固定孔，未预留电池空间。打印前请按实际电池厚度核对板下净空。
+旋钮和屏幕朝上时，**电池装在 PCB 下方、后盖内侧**。图中电池外形和板下间隙仅作示意。打印前请按实际电池厚度核对净空，USB 开口和固定孔尺寸见[原始尺寸图](外壳/三视图-USB口与定位孔.png)。
 
 - [v2 载板说明](hardware/v2-release/) · [物料清单](hardware/v2-release/AgentBell-BOM.csv) · [Gerber](hardware/v2-release/AgentBell-Gerber.zip)
 - [前壳 STL](外壳/前壳-带USB口-打印用.stl) · [后盖 STL](外壳/后盖-带固定柱M2-打印用.stl) · [3MF 和尺寸图](外壳/)
@@ -73,4 +73,4 @@ python tools/agent-bell/notify.py --demo
 [pcb]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/pcb.jpg
 [assembly]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/assembly.jpg
 [case]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/design.jpg
-[battery]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f81428963484b857159f26a35b04333d6d9f01a6/docs/showcase/battery.png
+[battery]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@3d4f925c4676d40854c025520a317316be3abb88/docs/showcase/battery.png
