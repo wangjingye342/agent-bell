@@ -2,15 +2,85 @@
 
 给 Claude Code 和 Codex 做的一个桌面小门铃。
 
-同时跑着几个任务时，我不想来回切窗口看进度，就用 ESP32-C3 做了这个小东西。电脑收到完成通知，桌上的门铃就响一声或振一下。看一眼 OLED，就知道该回哪台电脑、哪个项目继续了。
+同时跑着几个任务时，我不想来回切窗口看进度，就用 ESP32-C3 做了这个小东西。平时它是桌上的小钟，任务结束时响一声或振一下。看一眼屏幕，就知道该回哪台电脑、哪个项目继续了。
 
-![亮屏的 AgentBell、装入后盖的主板和焊好的样板][bell]
+![AgentBell 整机效果图，黄色外壳左侧是齿形旋钮，右侧是 OLED 屏幕][case]
 
-左边是装进后盖的主板，右边是开机后的样子。平时它是个小钟，有新消息就切到通知画面。几台电脑可以共用一个门铃，转动旋钮逐条翻看，按一下清空。
+[设备界面](#设备界面) · [桌面端](#桌面端) · [网页端](#网页端) · [硬件和外壳](#硬件和外壳) · [烧录固件](#烧录固件) · [连接电脑](#怎么接上电脑) · [常见问题](#常见问题)
 
-手里已经有装好固件的门铃，可以直接从[连接 Wi-Fi](#连接-wi-fi) 开始。如果已经配过网，先[发一条测试通知](#测试通知)。
+## 整体设计
 
-[硬件和外壳](#硬件和外壳) · [烧录固件](#烧录固件) · [测试通知](#测试通知) · [怎么接上电脑](#怎么接上电脑) · [界面](#界面) · [常见问题](#常见问题)
+我把最常用的两个动作放在了正面。左边是带凹槽的大旋钮，手指搭上去就能转，按下去还能确认。右边是单色 OLED，翻消息时手不会挡住文字。屏幕和旋钮都嵌在同一块黄色前壳里，USB-C 接口留在下沿。
+
+一台门铃可以接收多台电脑的通知。电脑上选要转发的应用，门铃上调声音和振动，拿起手机也能改这些提醒设置。 比如书房里的电脑和笔记本各跑着一个任务，开会时把门铃切到勿扰，就能继续收两台电脑的消息，同时关掉声音和振动。
+
+## 设备界面
+
+### 待机时，左右各放一个小组件
+
+这块屏幕只有 **128 × 64 像素**。我把它从中间分成两个 64 × 64 的正方形，两边都能从同一组 14 个组件里选。默认左边是一名在星空里转圈的宇航员，右边显示时间、日期和星期。
+
+| 宇航员和数字时钟 | 模拟表盘和日历 |
+| :---: | :---: |
+| ![宇航员在星空中自转，右侧显示数字时钟、日期和星期][idle] | ![指针时钟与大号日期][analog] |
+| **翻页钟和今日热力** | **雷达扫描和流星夜空** |
+| ![左边是翻页钟，右边是按时段统计的通知柱状图][heat] | ![雷达扫描线和划过星空的流星][radar] |
+
+想知道今天什么时候收到的消息最多，可以把右边换成“今日热力”。它把一天分成八段，每根柱子代表三小时内的通知数。调试网络时也可以换成“信号折线”，看过去一分钟的 Wi-Fi 信号变化。
+
+### 收到通知时，整块屏幕留给一条消息
+
+| Claude · 书房台式 | Codex · MacBook |
+| :---: | :---: |
+| ![Claude 在书房台式机上完成了界面设计任务][claude] | ![Codex 在 MacBook 上完成了固件编译][codex] |
+
+最上面用反白大字显示应用名。中间两行用电脑和对话图标区分来源，下面用虚线隔出消息摘要和收到时间。即使两台电脑上都在跑 Codex，也能看出是哪台机器发来的。
+
+响铃时右上角会出现声波动画。等铃声停下，如果有多条消息，这里就会显示当前序号。转动旋钮可以翻看最近的 **8 条**待看通知，按一下会清空整批消息，回到时钟。
+
+### 转动选择，按下确认
+
+| 菜单里选中“通知音量” | 按下旋钮后调节音量 |
+| :---: | :---: |
+| ![菜单反白高亮当前选项，右侧显示滚动条][menu] | ![音量调节页，以大号数字和滑块显示当前值 65][volume] |
+
+菜单一次显示四行，转动时反白选中条跟着移动。按下旋钮进入“通知音量”，屏幕就换成大号数字和滑块，每步调节 5 个单位，边调边试听。要换待机画面，进入“左屏样式”或“右屏样式”，转动旋钮就能直接预览。
+
+*以上画面由项目里的 [OLED 模拟器](tools/ino-sim/) 运行固件绘图代码生成，使用演示数据。宇航员动图由 [24 帧位图](tools/astro_preview.png) 循环播放。*
+
+## 桌面端
+
+### AgentBell Bridge · 在电脑上选择要转发的通知
+
+Windows 上双击托盘里的铃铛，macOS 上从菜单栏打开设置。整个面板横向分成两半，左边看电脑收到了什么，右边调门铃收到后怎么响。
+
+![Bridge 桌面设置面板预览，左侧为设备连接与转发规则，右侧为声音、振动和屏幕设置][bridge]
+
+- **左上角的状态屏**把设备连接和系统通知监听分开显示。即使设备在线，电脑也可能还没拿到通知权限。点“发测试通知”，可以先单独验证电脑到门铃这一段。
+- **左下方的转发规则**按应用名筛选通知。比如只想让 Codex 触发门铃，就把关键词留成 `codex`。最近通知列表可以用来核对消息来源。
+- **右边的设备设置**把通知和旋钮反馈分开。可以让任务完成时响铃，转菜单时只轻轻振一下。下方还能换两格待机画面、反转旋钮方向。
+
+桌面端用 Python 监听通知，通过 pywebview 加载 [HTML、CSS 和 JavaScript 面板](tools/agent-bell-bridge/ui/index.html)。下载仓库后，直接用浏览器打开这个文件就能用演示数据预览界面。
+
+## 网页端
+
+### 手机打开门铃自带的控制台
+
+电脑上并排的两列控件，到了手机上就改成上下滚动的单列。下面两张图是[同一个页面](docs/showcase/console.png)的上下两段。
+
+| 上半页 · 通知和操作反馈 | 下半页 · 屏幕、旋钮和消息 |
+| :---: | :---: |
+| ![网页顶部的设备状态、提示音、振动和操作反馈设置][web-notify] | ![网页下半部分的待机组件、节能设置、旋钮灵敏度和待看消息][web-settings] |
+
+页面顶部保留了一块小小的深色“显示屏”，放当前消息、设备 IP 和信号强度。常用的勿扰、通知亮屏、音量和振动放在前面。往下滑可以选择待机组件、调整自动熄屏时间，最后查看还有哪些消息没读。
+
+两端共用一套[面板设计](DESIGN.md)。浅灰底色模拟铝制面板，橙色标出打开的开关和推子位置，深色区域留给状态信息。电脑端用小步进键微调数值，网页端把按钮和开关做大，选项交给手机原生选择器。
+
+> 网页由 ESP32-C3 提供，在同一局域网用浏览器打开设备 IP 即可访问。桌面端和网页端截图均为演示数据。网页截图来自修正脚本后的本地预览，当前固件页面可能停在“连接中”，遇到这种情况请先用旋钮或 Bridge 调整设置。
+
+---
+
+手里已经有门铃，可以从[连接 Wi-Fi](#连接-wi-fi) 或[测试通知](#测试通知)开始。想自己做一台，下面按装配、烧录和接入电脑的顺序来。
 
 ## 硬件和外壳
 
@@ -21,8 +91,8 @@
 | PCB 布线 | 焊好屏幕的样板 |
 | :---: | :---: |
 | ![嘉立创 EDA 中的双层板布线][pcb] | ![三块主板与 OLED 的接线][assembly] |
-| **外壳效果图** | **装配三视图** |
-| ![带齿形旋钮的黄色外壳][case] | ![装配三视图，锂电池位于 PCB 和后盖之间][battery] |
+| **整机与主板实拍** | **装配三视图** |
+| ![左侧是装入后盖的主板，右侧是点亮屏幕的整机，下方是焊接好的样板][bell] | ![装配三视图，锂电池位于 PCB 和后盖之间][battery] |
 
 | 准备什么 | 对应文件 | 用来做什么 |
 | --- | --- | --- |
@@ -209,7 +279,7 @@ python tools/agent-bell/notify.py --agent Build --conversation agent-bell --mess
 
 如果想自己写发送端，向设备的 `/notify` 发 HTTP POST 即可。表单使用 `application/x-www-form-urlencoded`，字段为 `computer`、`agent`、`conversation` 和 `message`。实现见 [notify.py](tools/agent-bell/notify.py)。设备按局域网使用设计，通知里可能含有对话内容，请在可信网络内使用。
 
-## 界面
+## 日常使用
 
 ### 9. 用一个旋钮查看消息和调整设置
 
@@ -222,28 +292,9 @@ python tools/agent-bell/notify.py --agent Build --conversation agent-bell --mess
 
 **通知和按键反馈可以分开调。** 比如想让任务完成时响铃，转菜单时保持安静，可以保留“通知音量”，把“反馈方式”设为“无”。临时开会就打开“勿扰”，消息仍会留在屏幕上。
 
-**待机屏分左右两格。** 128 × 64 的 OLED 可以同时放两个 64 × 64 的画面。在“左屏样式”和“右屏样式”里分别选宇航员和数字时钟，就是首页照片里的组合。也可以换成日历、信息面板或雷达扫描。
+**待机屏分左右两格。** 128 × 64 的 OLED 可以同时放两个 64 × 64 的画面。在“左屏样式”和“右屏样式”里分别选宇航员和数字时钟，就能还原上面的默认待机画面。也可以换成日历、信息面板或雷达扫描。
 
 **熄屏后还能收通知，关机后收不到。** 想让门铃平时黑屏、有消息才亮，可以启用“自动熄屏”和“通知亮屏”，保持“自动关机”关闭。如果已经进入深度睡眠，转动旋钮开机，等 Wi-Fi 连上后再发通知。
-
-<table>
-<tr>
-<td width="69%" align="center">
-<img src="https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/bridge.png" alt="Bridge 桌面设置面板"><br>
-桌面端 Bridge<br><br>
-<img src="https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/tools/astro_preview.png" width="65%" alt="宇航员待机动画的 24 帧位图"><br>
-<a href="tools/gen_astronaut.py">宇航员动画的 24 帧位图</a>
-</td>
-<td width="31%" align="center">
-<img src="https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/console.png" alt="设备网页控制台预览"><br>
-网页控制台
-</td>
-</tr>
-</table>
-
-桌面面板左侧显示连接状态、转发规则和最近通知，右侧调整设备参数。还没装好硬件也可以在本地用浏览器打开 [Bridge 面板文件](tools/agent-bell-bridge/ui/index.html)，它会用演示数据展示界面。
-
-> 两端截图都使用演示数据。网页控制台截图来自修正脚本后的本地预览，当前固件的网页可能停在“连接中”。如果遇到这个问题，请先用旋钮或 Bridge 调整设置。
 
 ## 常见问题
 
@@ -261,3 +312,14 @@ python tools/agent-bell/notify.py --agent Build --conversation agent-bell --mess
 [assembly]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/assembly.jpg
 [case]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/design.jpg
 [battery]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@3d4f925c4676d40854c025520a317316be3abb88/docs/showcase/battery.png
+[bridge]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/bridge.png
+[idle]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/idle.gif
+[analog]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/analog.png
+[heat]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/heat.png
+[radar]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/radar.png
+[claude]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/claude.png
+[codex]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/codex.png
+[menu]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/menu.png
+[volume]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/oled/volume.png
+[web-notify]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/web-notify.png
+[web-settings]: https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@f8e124b5bd0a204365a866fa9fe45be699696613/docs/showcase/web-settings.png
