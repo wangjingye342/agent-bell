@@ -1,6 +1,6 @@
 # AgentBell
 
-给 Claude Code 和 Codex 做的桌面小门铃。平时显示时间，任务完成时响一声或振一下，屏幕上会显示电脑名和项目名。
+给 Claude Code 和 Codex 做的桌面门铃。平时是时钟，任务完成就响铃或振动，屏幕上显示电脑名和项目名。
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@c2f583a6a944b5b5a71ff88b461b2b8c61ae6ad4/docs/showcase/design.jpg" width="49%" alt="AgentBell 黄色外壳效果图，左侧为齿形旋钮，右侧为 OLED 屏幕">
@@ -9,7 +9,7 @@
 
 <p align="center"><sub>左图 · 外壳效果图　　右图 · 整机与主板实拍</sub></p>
 
-[硬件和外壳](#硬件和外壳) · [整体设计](#整体设计) · [设备界面](#设备界面) · [桌面端](#桌面端) · [网页端](#网页端) · [自己做一个](#自己做一个) · [常见问题](#常见问题)
+[硬件](#硬件和外壳) · [设备界面](#设备界面) · [桌面端](#桌面端) · [网页端](#网页端) · [制作指南](#自己做一个)
 
 ## 硬件和外壳
 
@@ -19,7 +19,7 @@
 | :---: | :---: |
 | ![PCB 布线，左侧为编码器，右侧为屏幕接口][pcb] | ![三块样板各用四根线连接一块 OLED][assembly] |
 
-屏幕通过四根线接到主板，装进前壳右边的窗口。左边的旋钮做成齿形，方便手指拨动。翻看消息时，手也不会挡住屏幕。
+OLED 用四根线接到主板，装在前壳右侧。左边的齿形旋钮方便拨动，翻消息时手也不会挡住屏幕。
 
 <p align="center">
   <img src="https://cdn.jsdelivr.net/gh/wangjingye342/agent-bell@3d4f925c4676d40854c025520a317316be3abb88/docs/showcase/battery.png" width="72%" alt="装配三视图，锂电池位于 PCB 和后盖之间">
