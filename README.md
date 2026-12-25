@@ -185,10 +185,17 @@ notify = ["python", "D:/projects/agent-bell/tools/agent-bell/codex_notify.py"]
 
 如果测试时只有指定 IP 才能送达，可以先在终端里设置门铃地址，再从**同一个终端**启动 Claude Code 或 Codex。下面两条命令按系统选一条，IP 换成自己的。
 
-| 终端 | 设置当前会话的设备地址 |
-| --- | --- |
-| Windows PowerShell | `$env:AGENT_BELL_HOST = "192.168.1.23"` |
-| macOS / Linux | `export AGENT_BELL_HOST=192.168.1.23` |
+Windows PowerShell
+
+```powershell
+$env:AGENT_BELL_HOST = "192.168.1.23"
+```
+
+macOS / Linux
+
+```sh
+export AGENT_BELL_HOST=192.168.1.23
+```
 
 让助手完成一轮对话，看看门铃上是否出现了应用名和当前项目名。
 
