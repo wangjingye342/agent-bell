@@ -1,39 +1,130 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 630" width="840" height="630">
-  <title>AgentBell 电池安装位置</title>
-  <desc>旋钮和显示屏朝上时，电池位于主 PCB 下方、后盖内侧。仅示意上下关系，不按比例。</desc>
-  <style>
-    text {font-family:"Microsoft YaHei", "Noto Sans CJK SC", sans-serif;fill:#26272a}
-    .label {font-size:30px;font-weight:600}
-    .guide {stroke:#676866;stroke-width:2.5;fill:none}
-  </style>
-  <rect width="840" height="630" fill="#faf9f5"/>
-  <text x="46" y="69" font-size="36" font-weight="700">电池位置</text>
-  <text x="792" y="66" font-size="24" text-anchor="end" style="fill:#6c6b65">侧视示意 · 非等比例</text>
-  <path d="M46 100H794" stroke="#d8d5ca" stroke-width="2"/>
-  <g stroke="#704614" stroke-width="3">
-    <rect x="158" y="153" width="34" height="111" fill="#adaca2" stroke="#565758"/>
-    <rect x="99" y="131" width="152" height="53" rx="13" fill="#ffb71c"/>
-    <path d="M117 142v27m19-27v27m19-27v27m19-27v27m19-27v27m19-27v27m19-27v27" stroke="#cc8107" stroke-linecap="round" stroke-width="6"/>
-    <path d="M58 284v-51q0-21 21-21h409q21 0 21 21v51h-23v-47H81v47Z" fill="#ffbd2e"/>
-    <rect x="337" y="189" width="127" height="24" rx="5" fill="#32363c" stroke="#222831"/>
-    <path d="M351 196h94" stroke="#78e0f9" stroke-width="5" stroke-linecap="round"/>
-    <rect x="119" y="250" width="112" height="44" rx="4" fill="#989b9e" stroke="#494c50"/>
-    <rect x="80" y="294" width="406" height="23" rx="4" fill="#353940" stroke="#20252b"/>
-    <path d="M85 310h396" stroke="#bc9348" stroke-width="4"/>
-    <rect x="137" y="371" width="294" height="69" rx="10" fill="#b6e4db" stroke="#155c57"/>
-    <path d="M157 372v67m251-67v67" stroke="#459686"/>
-    <path d="M58 467h23v31h405v-31h23v37q0 18-19 18H77q-19 0-19-18Z" fill="#ffbd2e"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1536" height="1152" viewBox="0 0 1536 1152">
+  <title>AgentBell 载板、后盖与电池装配三视图</title>
+  <desc>主视图和侧视图表示电池在载板下方、后盖内侧，俯视图用虚线表示电池投影。尺寸单位为毫米，仅标注已知的载板和孔位尺寸。电池轮廓、板下间隙和后盖深度为示意。</desc>
+  <defs>
+    <style>
+      text{font:24px "Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#151515}
+      .title{font-size:34px;font-weight:600}
+      .view{font-size:28px;font-weight:600}
+      .small{font-size:21px}
+      .part{stroke:#121619;stroke-width:2.4;stroke-linejoin:round}
+      .pcb{fill:#87b84b}
+      .post{fill:#75b9eb}
+      .base{fill:url(#hatch)}
+      .module{fill:#5c747e}
+      .cell{fill:#ffe3a2;stroke:#784910;stroke-width:2.6}
+      .foil{stroke:#ad772e;stroke-width:1.7;fill:none}
+      .center{stroke:#282828;stroke-width:1.5;stroke-dasharray:16 5 3 5;fill:none}
+      .hidden{stroke:#4d646e;stroke-width:2.5;stroke-dasharray:11 6;fill:none}
+      .ext{stroke:#df1237;stroke-width:1.3;fill:none}
+      .dim{stroke:#df1237;stroke-width:1.9;fill:none;marker-start:url(#arrow);marker-end:url(#arrow)}
+      .measure{fill:#d81236;font-size:23px}
+      .lead{fill:none;stroke:#212121;stroke-width:1.7}
+      .note{font-size:22px;fill:#41484a}
+    </style>
+    <pattern id="hatch" width="16" height="16" patternUnits="userSpaceOnUse">
+      <rect width="16" height="16" fill="#e4e4e4"/>
+      <path d="M0 16L16 0M-1 1L1 -1M15 17L17 15" stroke="#252525" stroke-width="1.9"/>
+    </pattern>
+    <marker id="arrow" orient="auto-start-reverse" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="9">
+      <path d="M1 1L11 5L1 9" stroke="#df1237" fill="none" stroke-width="1.5"/>
+    </marker>
+    <g id="pillar">
+      <rect x="-43" y="272" width="86" height="116" class="part post"/>
+      <path d="M-12 272h24v116h-24z" fill="#fff" stroke="#151515" stroke-width="1.6" stroke-dasharray="6 4"/>
+      <path d="M0 243V429" class="center"/>
+    </g>
+    <g id="hole">
+      <circle r="24" fill="#fff" class="part"/>
+      <path d="M-43 0H43M0-43V43" class="center"/>
+    </g>
+  </defs>
+  <rect width="1536" height="1152" fill="white"/>
+  <text x="55" y="60" class="title">AgentBell 装配三视图</text>
+  <text x="1476" y="58" text-anchor="end" class="note">基准为 PCB 背面（Z = 0）　单位 mm</text>
+  <path d="M55 86H1480" stroke="#303030" stroke-width="2"/>
+
+  <!-- 16 px/mm. The illustrative cell projects to the same extents in all views. -->
+  <text x="120" y="144" class="view">主视图</text>
+  <text x="233" y="144">从 USB 口方向看（隐藏前壁和 USB 母座）</text>
+  <path class="ext" d="M204 175V211M852 175V211"/>
+  <path class="dim" d="M204 201H852"/>
+  <text x="528" y="191" class="measure" text-anchor="middle">40.5（孔 A 至孔 B）</text>
+  <rect x="108" y="388" width="832" height="32" class="part base"/>
+  <use href="#pillar" x="204"/><use href="#pillar" x="852"/>
+  <rect x="140" y="246.4" width="768" height="25.6" class="part pcb"/>
+  <rect x="390" y="272" width="288" height="20" class="part module"/>
+  <rect x="284" y="310" width="484" height="64" rx="5" class="cell"/>
+  <path d="M296 311v62m460-62v62M300 317h452M300 367h452" class="foil"/>
+  <text x="526" y="352" text-anchor="middle" style="font-weight:600;font-size:27px">锂电池</text>
+  <g text-anchor="middle"><text x="204" y="236" class="small">柱 A</text><text x="852" y="236" class="small">柱 B</text></g>
+  <path d="M140 246.4H80M140 272H80" class="ext"/>
+  <path d="M94 211v35M94 307v-35" stroke="#df1237" stroke-width="1.9" marker-end="url(#arrow)"/>
+  <text x="81" y="267" text-anchor="end" class="measure">1.6</text>
+  <path d="M325 405l-52 56H181" class="lead"/>
+  <text x="122" y="469">后盖</text>
+  <path d="M645 342l85 119H782" class="lead"/>
+  <text x="792" y="469">电池位置</text>
+  <path d="M680 282H690" class="lead"/>
+  <text x="695" y="290" style="font-size:19px">SuperMini</text>
+  <text x="306" y="236" class="small">PCB</text>
+
+  <text x="1000" y="144" class="view">侧视图</text>
+  <text x="1116" y="144">从编码器端看</text>
+  <path d="M1106 175V211M1378 175V211" class="ext"/>
+  <path d="M1106 201H1378" class="dim"/>
+  <text x="1242" y="191" class="measure" text-anchor="middle">17.0</text>
+  <rect x="994" y="388" width="480" height="32" class="part base"/>
+  <g opacity=".95">
+    <use href="#pillar" x="1106"/><use href="#pillar" x="1378"/>
   </g>
-  <g class="guide">
-    <path d="M509 232h70M487 305h92M431 405h148M509 505h70"/>
+  <rect x="1050" y="246.4" width="384" height="25.6" class="part pcb"/>
+  <rect x="1012" y="272" width="352" height="20" class="part module"/>
+  <rect x="1012" y="292" width="122" height="53" fill="#263338" class="part"/>
+  <text x="1073" y="327" text-anchor="middle" style="fill:white;font-size:21px">USB-C</text>
+  <rect x="1148" y="310" width="240" height="64" rx="5" class="cell"/>
+  <path d="M1160 311v62m216-62v62M1164 317h208M1164 367h208" class="foil"/>
+  <text x="1268" y="351" text-anchor="middle">锂电池</text>
+  <path d="M970 211h24v70h-24zM970 347h24v41h-24z" class="part base"/>
+  <path d="M970 281h24v66h-24z" stroke="#df1237" stroke-width="3" fill="none"/>
+  <text x="1106" y="236" class="small" text-anchor="middle">柱 A/B</text>
+  <text x="1378" y="236" class="small" text-anchor="middle">柱 C</text>
+  <path d="M982 338l60 123h34" class="lead"/>
+  <text x="1085" y="469">USB 开口</text>
+
+  <text x="120" y="545" class="view">俯视图</text>
+  <text x="233" y="545">从旋钮一侧向下看</text>
+  <path d="M140 972V748A160 160 0 0 1 300 588H908V972Z" class="part pcb" style="fill:#9ac06a"/>
+  <use href="#hole" x="204" y="916"/><use href="#hole" x="852" y="916"/><use href="#hole" x="852" y="644"/>
+  <text x="170" y="872">A</text><text x="873" y="872">B</text><text x="803" y="628">C</text>
+  <path d="M390 1010V658H678V1010Z" class="hidden"/>
+  <rect x="284" y="634" width="484" height="240" rx="5" style="fill:#ffd480;fill-opacity:.37;stroke:#88500c;stroke-width:3;stroke-dasharray:13 6"/>
+  <path d="M262 748H338M300 709V787" class="center"/>
+  <text x="172" y="755" class="small">编码器轴</text>
+  <text x="534" y="717" text-anchor="middle" style="fill:#334852;font-size:22px">SuperMini（背面）</text>
+  <text x="534" y="803" text-anchor="middle" style="fill:#603601;font-weight:600;font-size:26px">电池投影</text>
+  <rect x="470" y="888" width="128" height="122" fill="#334344" class="part"/>
+  <text x="534" y="951" text-anchor="middle" style="fill:white;font-size:21px">USB-C</text>
+  <path d="M108 1028h342v24H108ZM618 1028h322v24H618Z" class="part base"/>
+  <rect x="450" y="1028" width="168" height="24" stroke="#df1237" stroke-width="3" fill="none"/>
+  <path d="M204 958V1109M534 1011V1109" class="ext"/>
+  <path d="M204 1097H534" class="dim"/>
+  <text x="369" y="1087" text-anchor="middle" class="measure">20.65（孔 A 至 USB 中心）</text>
+  <path d="M618 1041H716L754 1090H800" class="lead"/>
+  <text x="811" y="1098">前壳</text>
+  <path d="M876 644H967M876 916H967" class="ext"/>
+  <path d="M949 644V916" class="dim"/>
+  <text x="961" y="788" class="measure">17.0</text>
+
+  <g transform="translate(1050 588)">
+    <path d="M0 0H426M0 61H426M0 284H426M0 463H426" stroke="#343434" stroke-width="1.6"/>
+    <text x="8" y="41" class="view">图例</text>
+    <rect x="8" y="88" width="67" height="22" class="part pcb"/><text x="100" y="108">主 PCB　48 × 24</text>
+    <rect x="8" y="137" width="67" height="22" class="part post"/><text x="100" y="157">固定柱　定位孔 3 × Ø3</text>
+    <rect x="8" y="186" width="67" height="22" class="cell"/><text x="100" y="206">锂电池（示意）</text>
+    <rect x="8" y="235" width="67" height="22" class="part base"/><text x="100" y="255">外壳剖面</text>
+    <text x="8" y="333" class="note">电池位于 PCB 下方、后盖内侧。</text>
+    <text x="8" y="383" class="note">电池外形、间隙和后盖深度仅作</text>
+    <text x="8" y="420" class="note">示意，不作为加工尺寸。</text>
   </g>
-  <g fill="#434549"><circle cx="509" cy="232" r="5"/><circle cx="487" cy="305" r="5"/><circle cx="509" cy="505" r="5"/></g>
-  <circle cx="431" cy="405" r="6" fill="#155c57"/>
-  <g class="label">
-    <text x="600" y="242">前壳</text>
-    <text x="600" y="315">主 PCB</text>
-    <text x="600" y="415" style="fill:#12655d">电池</text>
-    <text x="600" y="515">后盖</text>
-  </g>
-  <text x="420" y="591" text-anchor="middle" font-size="26" style="fill:#525450">旋钮和屏幕朝上，电池装在 PCB 与后盖之间。</text>
 </svg>
