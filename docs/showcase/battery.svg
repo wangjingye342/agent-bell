@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 630" width="840" height="630">
+  <title>AgentBell 电池安装位置</title>
+  <desc>旋钮和显示屏朝上时，电池位于主 PCB 下方、后盖内侧。仅示意上下关系，不按比例。</desc>
+  <style>
+    text {font-family:"Microsoft YaHei", "Noto Sans CJK SC", sans-serif;fill:#26272a}
+    .label {font-size:30px;font-weight:600}
+    .guide {stroke:#676866;stroke-width:2.5;fill:none}
+  </style>
+  <rect width="840" height="630" fill="#faf9f5"/>
+  <text x="46" y="69" font-size="36" font-weight="700">电池位置</text>
+  <text x="792" y="66" font-size="24" text-anchor="end" style="fill:#6c6b65">侧视示意 · 非等比例</text>
+  <path d="M46 100H794" stroke="#d8d5ca" stroke-width="2"/>
+  <g stroke="#704614" stroke-width="3">
+    <rect x="158" y="153" width="34" height="111" fill="#adaca2" stroke="#565758"/>
+    <rect x="99" y="131" width="152" height="53" rx="13" fill="#ffb71c"/>
+    <path d="M117 142v27m19-27v27m19-27v27m19-27v27m19-27v27m19-27v27m19-27v27" stroke="#cc8107" stroke-linecap="round" stroke-width="6"/>
+    <path d="M58 284v-51q0-21 21-21h409q21 0 21 21v51h-23v-47H81v47Z" fill="#ffbd2e"/>
+    <rect x="337" y="189" width="127" height="24" rx="5" fill="#32363c" stroke="#222831"/>
+    <path d="M351 196h94" stroke="#78e0f9" stroke-width="5" stroke-linecap="round"/>
+    <rect x="119" y="250" width="112" height="44" rx="4" fill="#989b9e" stroke="#494c50"/>
+    <rect x="80" y="294" width="406" height="23" rx="4" fill="#353940" stroke="#20252b"/>
+    <path d="M85 310h396" stroke="#bc9348" stroke-width="4"/>
+    <rect x="137" y="371" width="294" height="69" rx="10" fill="#b6e4db" stroke="#155c57"/>
+    <path d="M157 372v67m251-67v67" stroke="#459686"/>
+    <path d="M58 467h23v31h405v-31h23v37q0 18-19 18H77q-19 0-19-18Z" fill="#ffbd2e"/>
+  </g>
+  <g class="guide">
+    <path d="M509 232h70M487 305h92M431 405h148M509 505h70"/>
+  </g>
+  <g fill="#434549"><circle cx="509" cy="232" r="5"/><circle cx="487" cy="305" r="5"/><circle cx="509" cy="505" r="5"/></g>
+  <circle cx="431" cy="405" r="6" fill="#155c57"/>
+  <g class="label">
+    <text x="600" y="242">前壳</text>
+    <text x="600" y="315">主 PCB</text>
+    <text x="600" y="415" style="fill:#12655d">电池</text>
+    <text x="600" y="515">后盖</text>
+  </g>
+  <text x="420" y="591" text-anchor="middle" font-size="26" style="fill:#525450">旋钮和屏幕朝上，电池装在 PCB 与后盖之间。</text>
+</svg>
